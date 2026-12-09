@@ -102,6 +102,7 @@ test('pointer and keyboard Kanban changes update completion, history, list and o
       .getByRole('region', { name: 'Tamamlandı', exact: true })
       .getByRole('button', { name: 'Pano hareketi' }),
   ).toBeVisible();
+  await expect(handle).toBeFocused();
   const moved = await page.evaluate(
     (storageKey) => JSON.parse(localStorage.getItem(storageKey)),
     key,

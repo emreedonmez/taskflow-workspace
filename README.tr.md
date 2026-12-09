@@ -2,7 +2,7 @@
 
 TaskFlow Workspace görevleri, projeleri ve ekip iş yükünü tarayıcıda yönetmek için yerel öncelikli bir uygulamadır.
 
-[Resmî gereksinimler](docs/requirements-traceability.md) · [Test raporu](docs/test-report.md) · [Teslim kontrolü](docs/submission-checklist.md) · [Ekran görüntüleri](docs/screenshots/README.md) · [English](README.md)
+[Canlı uygulama](https://emreedonmez.github.io/taskflow-workspace/) · [Resmî gereksinimler](docs/requirements-traceability.md) · [Test raporu](docs/test-report.md) · [Teslim kontrolü](docs/submission-checklist.md) · [Ekran görüntüleri](docs/screenshots/README.md) · [English](README.md)
 
 ![TaskFlow Workspace üretim önizlemesi genel bakış ekranı](docs/screenshots/01-Overview-Desktop.png)
 

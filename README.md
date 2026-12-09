@@ -2,7 +2,7 @@
 
 TaskFlow Workspace is a local-first project management application. Plan tasks, track project progress, and review team workload in your browser.
 
-[Turkish README](README.tr.md) · [Requirements](docs/requirements-traceability.md) · [Test report](docs/test-report.md) · [Deployment](docs/deployment.md)
+[Live demo](https://emreedonmez.github.io/taskflow-workspace/) · [Turkish README](README.tr.md) · [Requirements](docs/requirements-traceability.md) · [Test report](docs/test-report.md) · [Deployment](docs/deployment.md)
 
 ![TaskFlow Workspace overview in the production preview](docs/screenshots/01-Overview-Desktop.png)
 
