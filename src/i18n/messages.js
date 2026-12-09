@@ -103,7 +103,6 @@ const messages = {
   noProject: ['Projesiz', 'No project'],
   all: ['Tümü', 'All'],
   search: ['Görev ara', 'Search tasks'],
-  searchPlaceholder: ['Başlık, açıklama veya görev no', 'Title, description or task ID'],
   filters: ['Filtrele', 'Filters'],
   sort: ['Sırala', 'Sort by'],
   clear: ['Temizle', 'Clear'],

@@ -103,7 +103,7 @@ export function TaskFilters({ control, board = false }) {
             type="search"
             value={filters.q}
             onChange={(event) => setFilter('q', event.target.value, true)}
-            placeholder={t('searchPlaceholder')}
+            placeholder={t('search')}
           />
         </label>
         <button
