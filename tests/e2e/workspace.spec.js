@@ -92,6 +92,8 @@ test('pointer and keyboard Kanban changes update completion, history, list and o
   await expect(target.getByRole('button', { name: 'Pano hareketi' })).toBeVisible();
   await handle.focus();
   await page.keyboard.press('Space');
+  await expect(handle).toHaveAttribute('aria-pressed', 'true');
+  await expect(target).toHaveClass(/is-over/);
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('region', { name: 'Tamamlandı', exact: true })).toHaveClass(
     /is-over/,

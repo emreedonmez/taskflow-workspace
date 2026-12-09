@@ -15,11 +15,13 @@ Vitest ve React Testing Library, 5 dosyada 22 test. Kapsam giriş noktası dahil
 
 ## Tarayıcı ve görsel denetim
 
-Yerel Windows Chrome 158 üzerinde Playwright üretim senaryoları 8/8. Playwright WebKit üzerinde görev CRUD ve mobil düzenleme 2/2. Firefox ikili dosya kurulumu bu doğrulamada tamamlanmadı.
+Yerel Windows Chrome 158 üzerinde Playwright üretim senaryoları 8/8. Playwright WebKit üzerinde görev CRUD, mobil düzenleme, URL filtreleri ile ayarlar ve yedekleme 4/4. Firefox ikili dosya indirmesi tamamlanmadığı için çalıştırılamadı.
 
 Axe, açık ve koyu temada 6 rota, görev oluşturma ve görev detayında toplam 16 tarama çalıştırdı. Yerel taramada WCAG 2.x A/AA etiketli ihlal görülmedi. Klavye odak dönüşü, Escape, fare ve klavye ile pano taşıma, dar ekran durum seçimi sınandı. Bu kapsam otomatik tarama ve ilgili klavye kontrolleriyle sınırlı.
 
 320, 375, 390, 768, 1024, 1440 ve 1920 px genişlikte yedi rotada sayfa taşması ölçüldü. Üretim derlemesinin görselleri açılıp hizalama, kontrast, metin, grafik ve formlar incelendi. Masaüstünde görünen mobil filtre düğmesi, grafik çevresindeki çizgi ve filtre etiketinin seçim kutusuyla bağlantısı düzeltildi. Ubuntu Chromium'daki ilk axe koşusu, görev formu giriş animasyonunda kontrast buldu. Diyalog hareketi opaklığı değiştirmeden çalışacak şekilde güncellendi. [Beş teslim ekran görüntüsü](screenshots/README.md)
+
+Klavye pano testi, dnd-kit yeni sürükleme bağlamını etkinleştirene ve kaynak sütunu işaretleyene kadar kullanıcıya görünür durumları bekler. Böylece bir sonraki ok tuşu, sensörün hazırlanmasından önce gönderilmez.
 
 ## Üretim performansı
 
