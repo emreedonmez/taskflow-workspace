@@ -1,0 +1,60 @@
+# TaskFlow Workspace
+
+TaskFlow Workspace is a local-first project management application. Plan tasks, track project progress, and review team workload in your browser.
+
+[Turkish README](README.tr.md) · [Requirements](docs/requirements-traceability.md) · [Test report](docs/test-report.md) · [Deployment](docs/deployment.md)
+
+![TaskFlow Workspace overview in the production preview](docs/screenshots/01-Overview-Desktop.png)
+
+## Purpose
+
+Emre Dönmez built this application for **Web Development and JavaScript Project Inventory**, project 2 of 4 in the 20th Cohort of the TNC Group – Software Persona Yazılım / Kariyer Merkezi two-month voluntary internship. The application runs independently of the TaskFlow API.
+
+- Create, open, edit, and delete tasks, projects, and team members.
+- Move tasks by pointer, keyboard, or a status selector. Search, filter, and sort tasks.
+- Review status totals, completion rate, upcoming deadlines, recent activity, and team workload.
+- Switch between Turkish and English and light, dark, or system themes.
+- Export a versioned JSON backup or task CSV. Preview and confirm a restore.
+
+## Run locally
+
+Use Node.js **24.19.0** and npm. The lockfile records the resolved versions.
+
+```sh
+git clone https://github.com/emreedonmez/taskflow-workspace.git
+cd taskflow-workspace
+npm ci
+npm run dev
+```
+
+Use the local URL Vite prints. Run `npm run build` for the production bundle and `npm run preview` for a local production smoke test.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Pages["React Router pages"] --> Store["React Context + reducer"]
+  Store --> Commands["Validated domain commands"]
+  Commands --> Storage["Versioned LocalStorage"]
+  Store --> Selectors["Derived metrics and filters"]
+  Selectors --> Pages
+```
+
+React and Vite power the JavaScript application. Tailwind and custom CSS define the interface. Zod validates records and backup payloads. dnd-kit provides the board interaction, Recharts draws the status chart, and Lucide supplies icons. Settings and records share a versioned LocalStorage key. A first visit loads fictional example data. See the [data model](docs/data-model.md) and [architecture](docs/architecture.md).
+
+## Test and deploy
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:e2e -- --project=chromium
+npm audit --audit-level=moderate
+```
+
+The aggregate command runs lint, formatting, test coverage, and a build. Browser tests run separately against the production preview. GitHub Actions tests Ubuntu and Windows and runs Chromium on Ubuntu. Netlify uses the checked-in build command, Node pin, output directory, and SPA rewrite. [Deployment instructions](docs/deployment.md)
+
+## Storage limits
+
+Data belongs to the browser profile and origin. Anyone with access to that profile can access the records. The app provides no account or synchronization. Use one tab for editing and export backups before clearing site data or switching origins. A failed save leaves the previously stored records intact. [Security and privacy](docs/security.md)
+
+**Author** Emre Dönmez
