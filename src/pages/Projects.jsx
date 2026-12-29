@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { projectHref } from '../app/projectHref.js';
 import { ArrowLeft, ArrowRight, Folder, Pencil, Plus } from 'lucide-react';
 import { useWorkspace } from '../context/Workspace.jsx';
 import { useOverlay } from '../context/Overlay.jsx';
@@ -46,7 +47,7 @@ export default function Projects() {
                   <Badge value={project.status} />
                 </div>
                 <h2>
-                  <Link to={'/projects/' + project.id}>{project.name}</Link>
+                  <Link to={projectHref(project.id)}>{project.name}</Link>
                 </h2>
                 <p className="description muted">{project.description || t('noDescription')}</p>
                 <div className="project-card-progress">
@@ -55,7 +56,7 @@ export default function Projects() {
                 </div>
                 <Link
                   className="text-link"
-                  to={'/projects/' + project.id}
+                  to={projectHref(project.id)}
                   aria-label={project.name + ' · ' + t('details')}
                 >
                   {t('details')} <ArrowRight size={16} aria-hidden="true" />
@@ -73,8 +74,7 @@ export default function Projects() {
   );
 }
 
-export function ProjectDetail() {
-  const { projectId } = useParams();
+export function ProjectDetail({ projectId }) {
   const { data, today, t, language, locked } = useWorkspace();
   const open = useOverlay();
   const project = data.projects.find((record) => record.id === projectId);
