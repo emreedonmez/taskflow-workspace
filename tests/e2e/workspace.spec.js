@@ -133,6 +133,15 @@ test('project and employee CRUD, workload and referential conflicts', async ({ p
   await expect(heading(page, 'İzleme Projesi')).toBeVisible();
   await page.reload();
   await expect(heading(page, 'İzleme Projesi')).toBeVisible();
+  const url = new URL(href, page.url());
+  const id = url.searchParams.get('project') ?? url.pathname.split('/').pop();
+  await page.goto('/projects/?project=' + id);
+  await expect(heading(page, 'İzleme Projesi')).toBeVisible();
+  await expect(page).toHaveTitle('İzleme Projesi | TaskFlow Workspace');
+  await page.getByRole('main').getByRole('link', { name: 'Projeler', exact: true }).click();
+  await expect(heading(page, 'Projeler')).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, 'İzleme Projesi')).toBeVisible();
   await page.getByRole('link', { name: 'Ekip', exact: true }).click();
   await button(page, 'Ekip üyesi ekle').click();
   await dialog(page).getByRole('textbox', { name: 'Ad', exact: true }).fill('Ada');

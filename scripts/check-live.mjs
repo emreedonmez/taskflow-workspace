@@ -70,7 +70,9 @@ try {
   await page.getByRole('link', { name: 'Canlı yeni proje', exact: true }).click();
   await expect(heading(page, 'Canlı yeni proje')).toBeVisible();
   const projectResponse = await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.equal(projectResponse.status(), 200, 'Project refresh must use a published page');
   await expect(heading(page, 'Canlı yeni proje')).toBeVisible({ timeout: 60000 });
+  await expect(page).toHaveTitle('Canlı yeni proje | TaskFlow Workspace');
   console.log('Locally created project renders after refresh. HTTP', projectResponse.status());
 
   const mobile = await browser.newPage({

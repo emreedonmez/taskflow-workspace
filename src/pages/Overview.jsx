@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { projectHref } from '../app/projectHref.js';
 import { Pie, PieChart, ResponsiveContainer } from 'recharts';
 import {
   ArrowDownRight,
@@ -142,7 +143,7 @@ export default function Overview() {
                 return (
                   <li key={project.id}>
                     <div className="progress-label">
-                      <Link to={'/projects/' + project.id}>
+                      <Link to={projectHref(project.id)}>
                         <ProjectLabel project={project} />
                       </Link>
                       <span

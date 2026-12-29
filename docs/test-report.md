@@ -38,4 +38,4 @@ Ana JS parçası 400,39 kB (126,62 kB gzip). Recharts içeren Genel bakış par�
 
 [Public GitHub kaynak kodu](https://github.com/emreedonmez/taskflow-workspace) · [Canlı GitHub Pages](https://emreedonmez.github.io/taskflow-workspace/) · [GitHub Actions](https://github.com/emreedonmez/taskflow-workspace/actions)
 
-Netlify yapılandırması hazırdır. Bu çalışma ortamında Netlify kimlik bilgisi bulunmadığı için GitHub Pages kullanıldı. Canlı duman testi Pages iş akışında tarayıcıdan ana rotaları, dosyaları, görev CRUD ve yenilemeyi, özel proje rotasını ve mobil oluşturmayı denetler. Tarayıcıya özel proje rotalarında Pages SPA 404 belgesini kullanır ve uygulama projeyi yükler. Netlify 200 rewrite seçeneği için yayın kılavuzuna bakın. [Yayın adımları](deployment.md)
+Pages iş akışı ana sayfaları, statik dosyaları, görev ekleme, düzenleme ve silme işlemlerini, sayfa yenilemeyi ve mobilde görev oluşturmayı tarayıcıda denetler. Yeni oluşturulan projeyi açıp sayfayı yeniler. HTTP 200 yanıtını, proje adını ve sekme başlığını kontrol eder. Önceden kayıtlı örnek proje yolu da ayrıca sınanır. [Yayın adımları](deployment.md)

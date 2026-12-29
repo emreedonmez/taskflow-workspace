@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation, useMatch } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
@@ -110,19 +110,23 @@ function Shell() {
     links.find(([, to]) => to === pathname) ??
     (pathname.startsWith('/projects/') ? links[3] : null);
   const label = t(route?.[0] ?? 'notFound');
-  const project = pathname.startsWith('/projects/')
-    ? data.projects.find((item) => pathname === '/projects/' + item.id)
-    : null;
-  const oldPath = useRef(pathname);
+  const detail = useMatch('/projects/:projectId');
+  const projectId =
+    pathname === '/projects'
+      ? new URLSearchParams(location.search).get('project')
+      : detail?.params.projectId;
+  const project = projectId && data.projects.find((item) => item.id === projectId);
+  const view = projectId ? '/projects/' + projectId : pathname;
+  const oldPath = useRef(view);
   const main = useRef(null);
   useEffect(() => {
     document.title = (project?.name ?? label) + ' | TaskFlow Workspace';
-    if (oldPath.current !== pathname) {
-      oldPath.current = pathname;
+    if (oldPath.current !== view) {
+      oldPath.current = view;
       main.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [pathname, label, project?.name]);
+  }, [view, label, project?.name]);
 
   return (
     <div className="app-shell">
@@ -203,8 +207,14 @@ function Shell() {
               <Route path="/" element={<Overview />} />
               <Route path="/tasks" element={<Tasks />} />
               <Route path="/board" element={<Board />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/:projectId" element={<ProjectDetail />} />
+              <Route
+                path="/projects"
+                element={projectId ? <ProjectDetail projectId={projectId} /> : <Projects />}
+              />
+              <Route
+                path="/projects/:projectId"
+                element={<ProjectDetail projectId={projectId} />}
+              />
               <Route path="/team" element={<Team />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<NotFound />} />
