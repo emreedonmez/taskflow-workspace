@@ -2,13 +2,19 @@
 
 TaskFlow Workspace görevleri, projeleri ve ekip iş yükünü tarayıcıda yönetmek için yerel öncelikli bir uygulamadır.
 
-[Canlı uygulama](https://emreedonmez.github.io/taskflow-workspace/) · [Resmî gereksinimler](docs/requirements-traceability.md) · [Test raporu](docs/test-report.md) · [Teslim kontrolü](docs/submission-checklist.md) · [Ekran görüntüleri](docs/screenshots/README.md) · [English](README.md)
+[Canlı demo](https://emreedonmez.github.io/taskflow-workspace/) · [Mimari](docs/architecture.md) · [Testler](docs/test-report.md) · [English](README.md)
 
 ![TaskFlow Workspace üretim önizlemesi genel bakış ekranı](docs/screenshots/01-Overview-Desktop.png)
 
-## Staj bağlamı
+## Panoyu klavyeyle dene
 
-Emre Dönmez, projeyi TNC Group – Software Persona Yazılım / Kariyer Merkezi 20. Dönem iki aylık gönüllü stajının **Web Geliştirme ve JavaScript Proje Envanteri** çalışması olarak hazırladı. Dört çalışmadan ikincisidir. Uygulama TaskFlow API'den bağımsız çalışır.
+1. Örnek verilerle açılan demoda **Pano** sayfasına geç. Devam eden bir görevin taşıma düğmesine Tab ile odaklan.
+2. Boşluk tuşuna bas, sağ ok ile **Tamamlandı** sütununa geç ve yeniden boşluk tuşuna bas.
+3. Genel bakıştaki tamamlanma oranını kontrol et. Sayfayı yenilediğinde kart aynı sütunda kalır.
+
+Kayıtlar bu tarayıcıda saklanır. Başka bir cihaza geçmek için ayarlardan JSON yedeği al. Yedek yüklenirken bağlantılar ve biçim sürümü [doğrulanır](src/storage/workspaceStorage.js). Uygulama [TaskFlow API](https://github.com/emreedonmez/taskflow-api) bağlantısı gerektirmez.
+
+## Özellikler
 
 - Görev, proje ve ekip üyelerini oluştur, görüntüle, düzenle ve sil.
 - Kartları pano sütunları arasında taşı, arama, sıralama ve birleştirilebilir filtreler kullan.
@@ -60,3 +66,9 @@ Toplu kontrol lint, biçim, kapsam ve üretim derlemesini çalıştırır. Playw
 Veri tarayıcı profiline ve site adresine bağlıdır. Aynı profile erişen kişiler kayıtları okuyabilir. Hesap ve senkronizasyon bulunmaz. Tek sekmede düzenle ve tarayıcı verisini silmeden önce yedek al. Başarısız yazmada kayıtlı veri korunur. [Güvenlik ve gizlilik](docs/security.md)
 
 **Hazırlayan** Emre Dönmez
+
+## Staj bağlamı
+
+Emre Dönmez, projeyi TNC Group – Software Persona Yazılım / Kariyer Merkezi 20. Dönem iki aylık gönüllü stajının **Web Geliştirme ve JavaScript Proje Envanteri** çalışması olarak hazırladı. Dört çalışmadan ikincisidir. Uygulama TaskFlow API'den bağımsız çalışır.
+
+[Canlı uygulama](https://emreedonmez.github.io/taskflow-workspace/) · [Resmî gereksinimler](docs/requirements-traceability.md) · [Test raporu](docs/test-report.md) · [Teslim kontrolü](docs/submission-checklist.md) · [Ekran görüntüleri](docs/screenshots/README.md) · [English](README.md)

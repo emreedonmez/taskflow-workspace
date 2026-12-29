@@ -2,13 +2,19 @@
 
 TaskFlow Workspace is a local-first project management application. Plan tasks, track project progress, and review team workload in your browser.
 
-[Live demo](https://emreedonmez.github.io/taskflow-workspace/) · [Turkish README](README.tr.md) · [Requirements](docs/requirements-traceability.md) · [Test report](docs/test-report.md) · [Deployment](docs/deployment.md)
+[Live demo](https://emreedonmez.github.io/taskflow-workspace/) · [Architecture](docs/architecture.md) · [Test report](docs/test-report.md) · [Türkçe](README.tr.md)
 
 ![TaskFlow Workspace overview in the production preview](docs/screenshots/01-Overview-Desktop.png)
 
-## Purpose
+## Try the board with a keyboard
 
-Emre Dönmez built this application for **Web Development and JavaScript Project Inventory**, project 2 of 4 in the 20th Cohort of the TNC Group – Software Persona Yazılım / Kariyer Merkezi two-month voluntary internship. The application runs independently of the TaskFlow API.
+1. Open **Pano** (Board) in the demo. Tab to the move handle of a task in the middle column.
+2. Press Space to lift it, Right Arrow to move it to **Tamamlandı** (Completed) and Space to drop it.
+3. Check the completion rate in the overview. Reload the board to see that the change persists.
+
+The workspace lives in this browser. To switch devices, export a JSON backup in Settings. The [storage adapter](src/storage/workspaceStorage.js) checks links between records and validates the backup version before restoring it. The demo runs independently of [TaskFlow API](https://github.com/emreedonmez/taskflow-api).
+
+## Features
 
 - Create, open, edit, and delete tasks, projects, and team members.
 - Move tasks by pointer, keyboard, or a status selector. Search, filter, and sort tasks.
@@ -58,3 +64,9 @@ The aggregate command runs lint, formatting, test coverage, and a build. Browser
 Data belongs to the browser profile and origin. Anyone with access to that profile can access the records. The app provides no account or synchronization. Use one tab for editing and export backups before clearing site data or switching origins. A failed save leaves the previously stored records intact. [Security and privacy](docs/security.md)
 
 **Author** Emre Dönmez
+
+## Internship context
+
+Emre Dönmez built this application for **Web Development and JavaScript Project Inventory**, project 2 of 4 in the 20th Cohort of the TNC Group – Software Persona Yazılım / Kariyer Merkezi two-month voluntary internship. The application runs independently of the TaskFlow API.
+
+[Live demo](https://emreedonmez.github.io/taskflow-workspace/) · [Turkish README](README.tr.md) · [Requirements](docs/requirements-traceability.md) · [Test report](docs/test-report.md) · [Deployment](docs/deployment.md)
