@@ -32,6 +32,12 @@ test('separate browsers collaborate, reject stale edits, revoke membership and e
     ignoreHTTPSErrors: true,
   });
   const faults = [];
+  await page.addInitScript(() => {
+    window.cspViolations = [];
+    window.addEventListener('securitypolicyviolation', (event) =>
+      window.cspViolations.push(event.effectiveDirective),
+    );
+  });
   for (const tab of [guest, page]) tab.on('pageerror', (err) => faults.push(err.message));
   await page.goto('/?lang=en');
   await field(page, 'team').fill('Studio');
@@ -91,4 +97,5 @@ test('separate browsers collaborate, reject stale edits, revoke membership and e
   await expect(field(page, 'team')).toBeVisible();
   await guest.close();
   expect(faults).toEqual([]);
+  expect(await page.evaluate(() => window.cspViolations)).toEqual([]);
 });
