@@ -119,10 +119,11 @@ export function TaskFilters({ control, board = false }) {
       <div className={'filter-controls' + (expanded ? ' filters-expanded' : '')}>
         {!board && selector('status', opts(statuses))}
         {selector('priority', opts(priorities))}
-        {selector('projectId', [
-          ['none', t('noProject')],
-          ...data.projects.map((project) => [project.id, project.name]),
-        ])}
+        {!data.teamMode &&
+          selector('projectId', [
+            ['none', t('noProject')],
+            ...data.projects.map((project) => [project.id, project.name]),
+          ])}
         {selector('assigneeId', [
           ['none', t('unassigned')],
           ...data.employees.map((person) => [person.id, fullName(person)]),

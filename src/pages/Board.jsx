@@ -84,7 +84,9 @@ function BoardCard({ task, onMove }) {
       >
         {task.title}
       </button>
-      <ProjectLabel project={data.projects.find((project) => project.id === task.projectId)} />
+      {!data.teamMode && (
+        <ProjectLabel project={data.projects.find((project) => project.id === task.projectId)} />
+      )}
       <div className="board-card-meta">
         <Badge priority value={task.priority} />
         {task.assigneeId && (
@@ -141,7 +143,7 @@ function BoardColumn({ status, tasks, visible, onMove }) {
   );
 }
 
-export default function Board() {
+export default function Board({ heading, summary, actions } = {}) {
   const { data, t, language, today, command } = useWorkspace();
   const control = useTaskFilters();
   const [visible, setVisible] = useState(statuses[0]);
@@ -166,9 +168,9 @@ export default function Board() {
   return (
     <>
       <PageHeading
-        title={t('board')}
-        description={t('boardIntro')}
-        actions={<TaskViewLinks query={control.query} active="boardView" />}
+        title={heading ?? t('board')}
+        description={summary ?? t('boardIntro')}
+        actions={actions ?? <TaskViewLinks query={control.query} active="boardView" />}
       />
       <section className="panel board-filters" aria-label={t('filters')}>
         <TaskFilters control={control} board />
