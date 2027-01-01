@@ -16,6 +16,8 @@ TaskFlow Workspace is a local-first project management application. Plan tasks, 
 2. Press Space to lift it, Right Arrow to move it to **Tamamlandı** (Completed) and Space to drop it.
 3. Check the completion rate in the overview. Reload the board to see that the change persists.
 
+Try the same move on a different card but press **Escape** instead of dropping it. The original column, keyboard focus and activity history should be preserved. [Report a keyboard problem](https://github.com/emreedonmez/taskflow-workspace/issues/new?template=keyboard.yml) with the key sequence and browser you used.
+
 The workspace lives in this browser. To switch devices, export a JSON backup in Settings. The [storage adapter](src/storage/workspaceStorage.js) checks links between records and validates the backup version before restoring it. The demo runs independently of [TaskFlow API](https://github.com/emreedonmez/taskflow-api).
 
 ## Features

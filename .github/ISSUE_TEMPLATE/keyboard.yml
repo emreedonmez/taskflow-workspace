@@ -1,0 +1,28 @@
+name: Keyboard navigation / Klavye ile gezinme
+description: Report a focus or card movement issue on the local board. / Yerel panoda odak veya kart taşıma sorunu bildir.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the [local demo](https://emreedonmez.github.io/taskflow-workspace/) with fictional tasks. Please keep backups, keys and personal details private.
+
+        Yerel demoda örnek görevler kullan. Yedeklerini, anahtarlarını ve kişisel bilgilerini paylaşma.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and assistive technology / Tarayıcı, işletim sistemi ve varsa yardımcı teknoloji
+    validations:
+      required: true
+  - type: textarea
+    id: keys
+    attributes:
+      label: Starting column and keys pressed / Başlangıç sütunu ve bastığın tuşlar
+      placeholder: Pending → Space → Right Arrow → Escape
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual focus, column and history / Beklenen ve gerçekleşen odak, sütun ve geçmiş
+    validations:
+      required: true

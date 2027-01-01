@@ -16,6 +16,8 @@ TaskFlow Workspace görevleri, projeleri ve ekip iş yükünü tarayıcıda yön
 2. Boşluk tuşuna bas, sağ ok ile **Tamamlandı** sütununa geç ve yeniden boşluk tuşuna bas.
 3. Genel bakıştaki tamamlanma oranını kontrol et. Sayfayı yenilediğinde kart aynı sütunda kalır.
 
+Başka bir kartı aynı şekilde taşıyıp bırakmadan **Escape** tuşuna bas. Kart eski sütununda kalmalı, odak taşıma düğmesinde olmalı ve hareket geçmişi değişmemeli. Bir sorun görürsen [kullandığın tuşları ve tarayıcıyı bildir](https://github.com/emreedonmez/taskflow-workspace/issues/new?template=keyboard.yml).
+
 Kayıtlar bu tarayıcıda saklanır. Başka bir cihaza geçmek için ayarlardan JSON yedeği al. Yedek yüklenirken bağlantılar ve biçim sürümü [doğrulanır](src/storage/workspaceStorage.js). Uygulama [TaskFlow API](https://github.com/emreedonmez/taskflow-api) bağlantısı gerektirmez.
 
 ## Özellikler

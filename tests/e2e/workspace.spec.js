@@ -73,6 +73,32 @@ test('first run, task CRUD, validation, focus, reload and canceled deletion', as
   await expect(page.getByText('Eşleşen görev bulunamadı.')).toBeVisible();
 });
 
+test('Escape cancels a keyboard move without writing a task or activity change', async ({
+  page,
+}) => {
+  await page.goto('/board');
+  await createTask(page, 'Sütun denemesi');
+  await search(page).fill('Sütun denemesi');
+  const pending = page.getByRole('region', { name: 'Bekliyor', exact: true });
+  const handle = pending.getByRole('button', { name: 'TF-033 görevini sürükle' });
+  const snapshot = () => page.evaluate((k) => localStorage.getItem(k), key);
+  await handle.focus();
+  const before = await snapshot();
+  expect(before).toContain('Sütun denemesi');
+  await page.keyboard.press('Space');
+  await expect(handle).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('region', { name: 'Devam ediyor', exact: true })).toHaveClass(
+    /is-over/,
+  );
+  await page.keyboard.press('Escape');
+  await expect(handle).not.toHaveAttribute('aria-pressed', 'true');
+  await expect(handle).toBeFocused();
+  expect(await snapshot()).toEqual(before);
+  await page.reload();
+  await expect(pending.getByRole('button', { name: 'Sütun denemesi' })).toBeVisible();
+});
+
 test('pointer and keyboard Kanban changes update completion, history, list and overview', async ({
   page,
 }) => {
