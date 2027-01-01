@@ -1,5 +1,9 @@
 # TaskFlow Workspace
 
+[TaskFlow Teams’i aç](https://taskflow-teams.e-emreedonmez.workers.dev/) · [Ekip API sözleşmesi](https://github.com/emreedonmez/taskflow-api/blob/main/docs/teams.md)
+
+İki tarayıcıda denemek için bir pano oluştur. Kişisel anahtarını sakla. Ekip menüsünden düzenleyici daveti oluşturup ikinci tarayıcıda katıl. Bir kartı taşı ve ilk tarayıcıda yenile. Deneme panosu yedi gün sonra silinir. Yalnızca örnek veri kullan. Yerel çalışma alanındaki veriler bu panoya aktarılmaz.
+
 TaskFlow Workspace görevleri, projeleri ve ekip iş yükünü tarayıcıda yönetmek için yerel öncelikli bir uygulamadır.
 
 [Canlı demo](https://emreedonmez.github.io/taskflow-workspace/) · [Mimari](docs/architecture.md) · [Testler](docs/test-report.md) · [English](README.md)

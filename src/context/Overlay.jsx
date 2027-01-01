@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import { Editor } from '../components/Editors.jsx';
 
-const OverlayContext = createContext(null);
+export const OverlayContext = createContext(null);
 
 export function OverlayProvider({ children }) {
   const [overlay, setOverlay] = useState(null);

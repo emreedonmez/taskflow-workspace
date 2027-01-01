@@ -1,0 +1,241 @@
+.team-head,
+.team-row,
+.team-tools,
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.team-row {
+  justify-content: space-between;
+}
+.team-head {
+  padding: 18px clamp(16px, 5vw, 84px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.wordmark {
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  gap: 7px;
+}
+.wordmark svg,
+.wordmark span {
+  color: var(--forest);
+}
+.wordmark span {
+  font-weight: 550;
+}
+.entrance {
+  max-width: 1150px;
+  margin: clamp(48px, 12vh, 155px) auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8%;
+  padding-inline: 32px;
+  align-items: center;
+}
+.entrance h1 {
+  font-size: clamp(38px, 5vw, 69px);
+  max-width: 12ch;
+  margin: 16px 0 20px;
+  text-wrap: balance;
+  line-height: 1.04;
+}
+.entrance section p {
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 45ch;
+  color: var(--muted);
+}
+.team-kicker {
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: var(--forest);
+}
+.sample {
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+}
+.sample > div {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sample span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sample span:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.sample > div:last-child span:last-child {
+  background: var(--done-bg);
+  color: var(--done);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.team-auth,
+.team-dialog {
+  padding: clamp(18px, 3vw, 32px);
+  box-shadow: 0 18px 46px #2638270d;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--surface);
+  color: var(--text);
+  min-width: 0;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--canvas);
+  border-radius: 10px;
+  margin-bottom: 26px;
+}
+.tabs button {
+  flex: auto;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 7px;
+  min-height: 40px;
+}
+.tabs button[aria-pressed='true'] {
+  background: #244832;
+  color: #fff;
+}
+.team-form,
+.team-form fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.team-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 750;
+  min-width: 0;
+}
+.team-form input,
+.team-form textarea,
+.team-form select,
+.secret textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--strong-border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--surface);
+}
+.team-form p,
+.team-dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.team-form .primary {
+  min-height: 44px;
+}
+.team-dialog {
+  margin: auto;
+  width: min(465px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.team-dialog::backdrop {
+  background: #0d231a75;
+}
+.team-dialog > * + * {
+  margin-top: 18px;
+}
+.team-list {
+  padding: 0;
+}
+.team-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.team-list time {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+.team-info,
+.teams footer {
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.teams footer {
+  margin-top: 25px;
+  border: none;
+}
+.team-tools .button {
+  font-size: 13px;
+}
+.team-form .team-alert,
+.team-alert,
+.team-dialog .team-alert {
+  padding: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 6px;
+}
+.teams h1 {
+  overflow-wrap: anywhere;
+}
+.secret textarea {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+@media (max-width: 800px) {
+  .entrance {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 32px auto;
+    padding-inline: 18px;
+    max-width: 550px;
+  }
+  .sample {
+    display: none;
+  }
+  .entrance h1 {
+    max-width: none;
+    font-size: 40px;
+  }
+  .entrance section p {
+    font-size: 15px;
+  }
+  .team-head {
+    padding: 12px 15px;
+  }
+  .team-tools {
+    gap: 6px;
+  }
+  .team-tools .button {
+    padding-inline: 9px;
+  }
+  .team-list time {
+    max-width: 90px;
+  }
+}

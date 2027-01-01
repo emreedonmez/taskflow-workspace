@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "build:teams": "vite build --mode teams --outDir=.artifacts/teams",
+    "test:teams": "playwright test -c teams.config.js",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

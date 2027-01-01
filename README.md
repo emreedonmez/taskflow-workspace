@@ -1,5 +1,9 @@
 # TaskFlow Workspace
 
+[Open TaskFlow Teams](https://taskflow-teams.e-emreedonmez.workers.dev/?lang=en) · [Team service](https://github.com/emreedonmez/taskflow-api/blob/main/docs/teams.md)
+
+Try the shared board with two browsers. Create a board, save your personal key, then invite an editor from Team. Move a card in the second browser and refresh the first one. The board expires after seven days. Use fictional data only. The local workspace below stays on your device. Its data is never copied to the shared board.
+
 TaskFlow Workspace is a local-first project management application. Plan tasks, track project progress, and review team workload in your browser.
 
 [Live demo](https://emreedonmez.github.io/taskflow-workspace/) · [Architecture](docs/architecture.md) · [Test report](docs/test-report.md) · [Türkçe](README.tr.md)

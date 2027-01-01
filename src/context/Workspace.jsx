@@ -5,7 +5,7 @@ import { applyCommand, randomId, WorkspaceError } from '../domain/workspace.js';
 import { translate } from '../i18n/messages.js';
 import { loadWorkspace, persistWorkspace, storageKey } from '../storage/workspaceStorage.js';
 
-const WorkspaceContext = createContext(null);
+export const WorkspaceContext = createContext(null);
 const getBrowserStorage = () => window.localStorage;
 
 function reducer(state, action) {
